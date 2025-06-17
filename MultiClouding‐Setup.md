@@ -1,5 +1,5 @@
-MultiClouding
-Table of Contents
+# MultiClouding
+### Table of Contents
 [Introduction](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#introduction)
 
 [System Architecture](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#system-architecture)
@@ -14,10 +14,12 @@ Table of Contents
 
 [Install & Setup Odoo18](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#install--setup-odoo18)
 
-Introduction
+## Introduction
+
 This document outlines the implementation of a real-time synchronization mechanism across three servers—Server1, Server2, and Server3. By leveraging inotifywait for monitoring filesystem events and Ansible for executing tasks, this setup ensures that any changes (creation, modification, deletion, or movement of files, git cloning, package installation) in a specified directory on Server1 are promptly and accurately reflected on Server2 and Server3.
 
-System Architecture
+## System Architecture
+
 The architecture consists of:
 
 Server1: The primary server where file changes are monitored.
@@ -26,36 +28,33 @@ Server2 & Server3: Secondary servers that mirror the specified directory from Se
 
 The synchronization process is initiated by inotifywait detecting changes on Server1, which then triggers Ansible playbooks to replicate those changes on Server2 and Server3.
 
-Prerequisites
+## Prerequisites
+
 Before proceeding, ensure the following:
 
 Operating System: All servers should be running a Unix-like OS (e.g., Ubuntu, CentOS).
 
 User Access: SSH access with appropriate permissions between Server1 and the other servers.
 
-Installed Tools:
+## Installed Tools:
 
 inotify-tools: For monitoring filesystem events.
 
 Ansible: For automating tasks across servers.
 
-Connecting the Servers using Ansible
+## Connecting the Servers using Ansible
 Server1: primary server
 
 Server2 and Server3: secondary servers
 
-Configuration is done using the SSH connection
-Set up the /etc/hosts file on all 3 servers:
+## Configuration is done using the SSH connection
 
-bash
-Copy
-Edit
+### Set up the /etc/hosts file on all 3 servers:
+
 sudo nano /etc/hosts
+
 Add:
 
-bash
-Copy
-Edit
 127.0.0.1       localhost
 127.0.1.1       cybrosys
 192.168.1.10    server1
@@ -66,91 +65,67 @@ fe00::0 ip6-localnet
 ff00::0 ip6-mcastprefix
 ff02::1 ip6-allnodes
 ff02::2 ip6-allrouters
-Set up users:
 
-bash
-Copy
-Edit
+### Set up users:
+
 sudo adduser user
 sudo passwd -d user
 sudo usermod -aG sudo user
-Install OpenSSH server:
 
-bash
-Copy
-Edit
+### Install OpenSSH server:
+
 sudo apt-get install openssh-server
 sudo systemctl start ssh
 sudo systemctl enable ssh
-Configure UFW:
 
-bash
-Copy
-Edit
+### Configure UFW:
+
 sudo ufw enable
 sudo ufw start
 sudo ufw allow 22/tcp
 sudo ufw reload
 sudo systemctl restart ssh
-Install Ansible:
 
-bash
-Copy
-Edit
+### Install Ansible:
+
 sudo apt update
 sudo apt-get install -y ansible
-Create Ansible inventory:
 
-bash
-Copy
-Edit
+### Create Ansible inventory:
+
 mkdir -p /home/cybrosys/inventories
 sudo nano /home/cybrosys/inventories/hosts
+
 Add:
 
-bash
-Copy
-Edit
-[lab]
 server2 ansible_host=192.168.1.11 ansible_user=user
 server3 ansible_host=192.168.1.12 ansible_user=user
-SSH key setup:
 
-bash
-Copy
-Edit
+### SSH key setup:
+
 ssh-keygen -t rsa -b 4096
 cat ~/.ssh/id_rsa.pub
 # Copy key manually to server2 and server3
-Test connections:
 
-bash
-Copy
-Edit
+### Test connections:
+
 ansible all -m ping -i inventories/hosts
-Install inotify tools:
 
-bash
-Copy
-Edit
+### Install inotify tools:
+
 sudo apt install -y ansible inotify-tools git
 Set up monitoring scripts and cron jobs as shown in your .rst file (same commands).
 
-Server1
+## ### Server1
 Repeat SSH and UFW steps if not done.
 
-Install & Setup Odoo18
+## Install & Setup Odoo18
 Create install script:
 
-bash
-Copy
-Edit
 sudo nano install_odoo18.sh
 Add content (same as .rst but formatted in bash):
 
-bash
-Copy
-Edit
+
 #!/bin/bash
 # Exit on any error
 set -e
@@ -162,8 +137,5 @@ sudo apt upgrade -y
 # ... (full script continues as in .rst)
 Make executable and run:
 
-bash
-Copy
-Edit
 sudo chmod +x install_odoo18.sh
 sudo ./install_odoo18.sh
