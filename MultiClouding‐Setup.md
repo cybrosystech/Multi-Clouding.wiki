@@ -2,17 +2,17 @@
 ### Table of Contents
 [Introduction](https://github.com/cybrosystech/Multi-Clouding/wiki/MultiClouding%E2%80%90Setup#introduction)
 
-[System Architecture](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#system-architecture)
+[System Architecture](https://github.com/cybrosystech/Multi-Clouding/wiki/MultiClouding%E2%80%90Setup#system-architecture)
 
-[Prerequisites](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#prerequisites)
+[Prerequisites](https://github.com/cybrosystech/Multi-Clouding/wiki/MultiClouding%E2%80%90Setup#prerequisites)
 
-[Connecting the Servers using Ansible](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#connecting-the-servers-using-ansible)
+[Connecting the Servers using Ansible](https://github.com/cybrosystech/Multi-Clouding/wiki/MultiClouding%E2%80%90Setup#connecting-the-servers-using-ansible)
 
-[Configuration is done using the SSH connection](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#configuration-is-done-using-the-ssh-connection)
+[Configuration is done using the SSH connection](https://github.com/cybrosystech/Multi-Clouding/wiki/MultiClouding%E2%80%90Setup#configuration-is-done-using-the-ssh-connection)
 
-[Server1](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#server1)
+[Server 1](https://github.com/cybrosystech/Multi-Clouding/wiki/MultiClouding%E2%80%90Setup#-server1)
 
-[Install & Setup Odoo18](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#install--setup-odoo18)
+[Install & Setup Odoo18](https://github.com/cybrosystech/Multi-Clouding/wiki/MultiClouding%E2%80%90Setup#install--setup-odoo18)
 
 ## Introduction
 
@@ -30,13 +30,13 @@ The synchronization process is initiated by inotifywait detecting changes on Ser
 
 ## Prerequisites
 
-Before proceeding, ensure the following:
+### Before proceeding, ensure the following:
 
 Operating System: All servers should be running a Unix-like OS (e.g., Ubuntu, CentOS).
 
 User Access: SSH access with appropriate permissions between Server1 and the other servers.
 
-## Installed Tools:
+### ## Installed Tools:
 
 inotify-tools: For monitoring filesystem events.
 
