@@ -1,6 +1,6 @@
 # MultiClouding
 ### Table of Contents
-[Introduction](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#introduction)
+[Introduction](https://github.com/cybrosystech/Multi-Clouding/wiki/#introduction)
 
 [System Architecture](https://github.com/cybrosystech/Multi-Clouding/wiki/_new#system-architecture)
 
