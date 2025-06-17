@@ -44,7 +44,7 @@ The synchronization process is initiated by inotifywait detecting changes on Ser
 ## Connecting the Servers using Ansible
 
 * Server1: primary server
-``
+
 * Server2 and Server3: secondary servers
 
 ## Configuration is done using the SSH connection
@@ -83,17 +83,18 @@ Add:
 
 ### Install OpenSSH server:
 
-`sudo apt-get install openssh-server`
-`sudo systemctl start ssh`
-`sudo systemctl enable ssh`
+`sudo apt-get install openssh-server
+sudo systemctl start ssh
+sudo systemctl enable ssh`
 
 ### Configure UFW:
 
-`sudo ufw enable`
-`sudo ufw start`
-`sudo ufw allow 22/tcp`
-`sudo ufw reload`
-`sudo systemctl restart ssh`
+<pre>sudo ufw enable
+sudo ufw start
+sudo ufw allow 22/tcp
+sudo ufw reload
+sudo systemctl restart ssh
+</pre>
 
 ### Install Ansible:
 
